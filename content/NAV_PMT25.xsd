@@ -2,10 +2,10 @@
 <schema xmlns="http://www.w3.org/2001/XMLSchema"
         xmlns:common="https://soap.api.nav.gov.hu/definitions/model/2.0/common/1.0"
         xmlns:meta="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
-        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.24"
+        xmlns:tns="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.25"
         xmlns:xs="http://www.w3.org/2001/XMLSchema"
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.24">
+        targetNamespace="https://soap.api.nav.gov.hu/definitions/model/2.0/NAV_PMT25/0.25">
    <import namespace="https://api.nav.gov.hu/definitions/form_xsd_metaschema/1.0"
            schemaLocation="form_xsd_metaschema.xsd"/>
    <import namespace="https://soap.api.nav.gov.hu/definitions/model/2.0/common/1.0"
@@ -16,6 +16,10 @@
       <annotation>
          <documentation>Bejelentés a pénzmosás és a terrorizmus finanszírozása megelőzéséről és megakadályozásáról szóló 2017. évi LIII. törvény 30. §-ában meghatározott bejelentési kötelezettség teljesítése érdekében</documentation>
       </annotation>
+      <xs:unique name="uniqueFileId_Attachment_1">
+         <xs:selector xpath="Form_NAV_PMT25/Attachment_1"/>
+         <xs:field xpath="fileId"/>
+      </xs:unique>
    </element>
    <simpleType name="Enum_NAV_PMT25_0A0001C003A">
       <annotation>
@@ -24145,10 +24149,6 @@
             <annotation>
                <documentation>NAV_PMT25 részbizonylat</documentation>
             </annotation>
-            <xs:unique name="uniqueFileId_Attachment_1_NAV_PMT25">
-               <xs:selector xpath="Attachment_1"/>
-               <xs:field xpath="fileId"/>
-            </xs:unique>
          </element>
       </sequence>
    </complexType>
@@ -29198,7 +29198,7 @@
                   type="xs:boolean"
                   meta:metaType="FieldMetaType">
             <annotation>
-               <documentation>Visszaélés gazdálkodó szervezetekkel# (nra_visszaélés_gazd_szerv)</documentation>
+               <documentation>Visszaélés gazdálkodó szervezetekkel (nra_visszaélés_gazd_szerv)</documentation>
             </annotation>
          </element>
          <element name="Field_0C0001B030A"
@@ -35969,7 +35969,7 @@
                   type="tns:Enum_NAV_PMT25_0A0001H002A"
                   meta:metaType="FieldMetaType">
             <annotation>
-               <documentation>FIU (PEI) azonosítószáma:# (VISSZA_FIU1)</documentation>
+               <documentation>FIU (PEI) azonosítószáma: (VISSZA_FIU1)</documentation>
             </annotation>
          </element>
          <element name="Field_1AXXXXB029A"
